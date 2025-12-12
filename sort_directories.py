@@ -1,34 +1,48 @@
-import os
 import shutil
+from os import listdir, makedirs
+from os.path import isfile, join, exists, splitext
 
 documents = (".txt", ".pdf")
 programs = (".exe", ".deb", ".AppImage")
 vm_files = (".iso", ".ova", ".vmdk")
 pictures = (".jpg", ".jpeg")
 
-# downloads = "home/armando/Downloads"
+dirs = ("documents", "programs", "vm_dir", "pictures")
+
 downloads_dir = "/home/armando/Python/Python-Learning"
-documents_dir = "/home/armando/Python/Python-Learning/documents"
-programs_dir = "/home/armando/Python/Python-Learning/programs"
-vm_dir = "/home/armando/Downloads/vm_dir"
-pictures_dir = "/home/armando/Downloads/pictures"
-file = "text.txt"
+files = [file for file in listdir(downloads_dir) if isfile(join(downloads_dir, file))]
+for file in files:
+    source_path = join(downloads_dir, file)
+    
+    name, ext = splitext(file)
 
-source_path = os.path.join(downloads_dir, file)
-destination_path = os.path.join(documents_dir, file)
-
-name, ext = os.path.splitext(file)
-
-if ext in documents:
-    shutil.move(source_path, documents_dir)
-elif ext in programs:
-    # move it to the programs directory
-    # shutil.move()
-    print()
-elif ext in vm_files:
-    # move it to the vm_files directory
-    print()
-elif ext in pictures:
-    print()
-else:
-    print()
+    if ext in documents:
+        destination_path = join(downloads_dir, dirs[0])
+        if exists(destination_path):
+            shutil.move(source_path, destination_path)
+        else:
+            makedirs(destination_path)
+            shutil.move(source_path, destination_path)
+    elif ext in programs:
+        destination_path = join(downloads_dir, dirs[1])
+        if exists(destination_path):
+            shutil.move(source_path, destination_path)
+        else:
+            makedirs(destination_path)
+            shutil.move(source_path, destination_path)
+    elif ext in vm_files:
+        destination_path = join(downloads_dir, dirs[2])
+        if exists(destination_path):
+            shutil.move(source_path, destination_path)
+        else:
+            makedirs(destination_path)
+            shutil.move(source_path, destination_path)
+    elif ext in pictures:
+        destination_path = join(downloads_dir, dirs[3])
+        if exists(destination_path):
+            shutil.move(source_path, destination_path)
+        else:
+            makedirs(destination_path)
+            shutil.move(source_path, destination_path)
+    else:
+        print(f"No have dir to {file}")
