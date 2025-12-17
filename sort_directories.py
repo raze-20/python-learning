@@ -2,14 +2,15 @@ import shutil
 from os import listdir, makedirs
 from os.path import isfile, join, exists, splitext
 
-documents = (".txt", ".pdf")
-programs = (".exe", ".deb", ".AppImage")
-vm_files = (".iso", ".ova", ".vmdk")
-pictures = (".jpg", ".jpeg")
+documents = (".txt", ".pdf", ".docx", ".xlsx", ".pptx", ".odt", ".csv")
+programs = (".exe", ".deb", ".AppImage", ".msi")
+script_files = (".py", ".sh", ".bat", ".ps1")
+vm_files = (".iso", ".ova", ".vmdk", ".bundle")
+pictures = (".jpg", ".jpeg", ".png", ".gif", ".bmp")
 
-dirs = ("documents", "programs", "vm_dir", "pictures")
-
-downloads_dir = "/home/armando/Python/Python-Learning"
+dirs = ("documents", "programs", "script_files", "vm_dir", "pictures")
+# downloads_dir = "D:\\home\\downloads" # For Windows
+# downloads_dir = "/home/user/downloads" # For Linux
 files = [file for file in listdir(downloads_dir) if isfile(join(downloads_dir, file))]
 for file in files:
     source_path = join(downloads_dir, file)
@@ -25,6 +26,13 @@ for file in files:
             shutil.move(source_path, destination_path)
     elif ext in programs:
         destination_path = join(downloads_dir, dirs[1])
+        if exists(destination_path):
+            shutil.move(source_path, destination_path)
+        else:
+            makedirs(destination_path)
+            shutil.move(source_path, destination_path)
+    elif ext in script_files:
+        destination_path = join(downloads_dir, dirs[2])
         if exists(destination_path):
             shutil.move(source_path, destination_path)
         else:
